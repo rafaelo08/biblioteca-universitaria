@@ -1,4 +1,4 @@
-// Rafaelo De Mello Rondon | PB | TP1
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Biblioteca Universitária | PB - TP1");
