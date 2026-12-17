@@ -1,4 +1,4 @@
-# Rafaelo De Mello Rondon | PB | TP2
+# Rafaelo De Mello Rondon
 ## Biblioteca universitária • Java 21
 Abra PB no IntelliJ, selecione o JDK 21 e marque src como Sources Root. Execute Main. No Windows com Java 21, também é possível abrir Iniciar.bat ou usar no cmd, dentro de PB:
 
