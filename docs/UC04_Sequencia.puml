@@ -1,0 +1,19 @@
+@startuml
+' Rafaelo De Mello Rondon | PB | TP2
+skinparam monochrome true
+hide footbox
+participant "ui : Main" as P0
+participant "b : Biblioteca" as P1
+participant "m : Membro" as P2
+participant "l : Livro" as P3
+participant "h : Emprestimo" as P4
+P0 -> P1 : 1. reservar(m, isbn, dia)
+P1 -> P1 : 2. membro(m.matricula)
+P1 -> P2 : 3. ativo()
+P1 -> P3 : 4. getExemplares()
+P1 -> P1 : 5. [até localizar uma retirada] aberto(e)
+P1 -> P4 : 6. [cópia correspondente] ativo()
+create participant "r : Reserva" as P5
+P1 -> P5 : 7. [há retirada ativa] «create» Reserva(l, m, dia)
+
+@enduml

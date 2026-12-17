@@ -1,0 +1,20 @@
+@startuml
+' Rafaelo De Mello Rondon | PB | TP2
+skinparam monochrome true
+object "ui : Main" as P0
+object "b : Biblioteca" as P1
+object "op : Bibliotecario" as P2
+object "m : Membro" as P3
+object "h : Emprestimo" as P4
+object "e : Exemplar" as P5
+object "novo : Emprestimo" as P6
+P0 -> P1 : 1. emprestar(op, id, codigo, dia)
+P1 -> P2 : 2. exigirPermissao()
+P2 -> P2 : 3. podeConfirmarEmprestimo()
+P1 -> P3 : 4. ativo()
+P1 -> P4 : 5. [por registro do membro] ativo()
+P1 -> P1 : 6. aberto(e)
+P1 -> P5 : 7. [sem retirada ativa] getCondicao()
+P1 -> P6 : 8. [autorizado] «create» Emprestimo(m, e, dia)
+
+@enduml

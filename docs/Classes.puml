@@ -1,0 +1,127 @@
+@startuml
+' Rafaelo De Mello Rondon | PB | TP2
+skinparam monochrome true
+abstract class Usuario {
+- nome : String
+# alterarNome(novo) : void
++ getNome() : String
++ podeGerenciarAcervo() : boolean
++ podeConfirmarEmprestimo() : boolean
++ exigirPermissao() : void
+}
+class Membro {
+~ matricula : String
+- tipo : Tipo
+- ativo : boolean
+~ ativo() : boolean
+~ editar(nome, tipo, ativo)
+~ desativar()
++ podeGerenciarAcervo() : boolean
++ podeConfirmarEmprestimo() : boolean
+}
+class Bibliotecario {
++ podeGerenciarAcervo() : boolean
++ podeConfirmarEmprestimo() : boolean
+}
+class Livro {
+- titulo, autor, isbn : String
+- exemplares : List<Exemplar>
++ getExemplares() : List<Exemplar>
++ adicionarExemplar(operador, patrimonio)
+~ editar(titulo, autor)
+~ remover(e)
+}
+class Exemplar {
+- livro : Livro
+- patrimonio : String
+- condicao : Condicao
++ getPatrimonio() : String
++ getLivro() : Livro
++ getCondicao() : Condicao
++ alterarCondicao(operador, nova)
+}
+class Emprestimo {
+~ membro : Membro
+~ exemplar : Exemplar
+~ retirada, prazo : LocalDate
+- devolucao : LocalDate [0..1]
+~ ativo() : boolean
+~ devolver(dia) : long
+}
+class Reserva {
+~ livro : Livro
+~ membro : Membro
+- data : LocalDate
+- situacao : String
+~ encerrar(atendida) : void
+}
+class Multa {
+~ emprestimo : Emprestimo
+~ valor : BigDecimal
+- paga : boolean
+~ pagar() : void
+}
+enum Condicao {
+ADEQUADO
+DANIFICADO
+INDISPONIVEL
+}
+enum Tipo {
+ALUNO
+PROFESSOR
+FUNCIONARIO
+}
+class Main {
+- entrada : Scanner
+- b : Biblioteca
+- admin : Bibliotecario
+- pedidos : List<String>
+~ FORMATO : DateTimeFormatter
++ main(args) : void
+~ data() : LocalDate
+}
+class Biblioteca {
+- livros : Map<String, Livro>
+- membros : Map<String, Membro>
+- copias : Map<String, Exemplar>
+- historico : List<Emprestimo>
+- reservas : List<Reserva>
+- multas : List<Multa>
+- diaria : BigDecimal
+~ consultar(texto)
+~ cadastrar(u, livro)
+~ cadastrar(u, membro)
+~ adicionar(u, isbn, codigo)
+~ editar(u, isbn, titulo, autor)
+~ editar(u, id, nome, tipo, ativo)
+~ condicao(u, codigo, estado)
+~ remover(u, tipo, id)
+~ membro(id) : Membro
+~ emprestar(u, id, codigo, dia) : Emprestimo
+~ devolver(u, codigo, dia, estado) : Multa [0..1]
+~ reservar(m, isbn, dia) : Reserva
+~ listar(u)
+~ pagar(u, numero)
+~ encerrar(u, numero, atendida)
+- aberto(e) : Emprestimo [0..1]
+- administrador(u)
+}
+Usuario <|-- Membro
+Usuario <|-- Bibliotecario
+Membro ..> Tipo
+Livro "1" -- "0..*" Exemplar
+Exemplar ..> Condicao
+Membro "1" -- "0..*" Emprestimo
+Exemplar "1" -- "0..*" Emprestimo
+Emprestimo "1" -- "0..1" Multa
+Membro "1" -- "0..*" Reserva
+Livro "1" -- "0..*" Reserva
+Main --> Biblioteca
+Main --> Bibliotecario
+Biblioteca "1" --> "0..*" Livro
+Biblioteca "1" --> "0..*" Membro
+Biblioteca "1" --> "0..*" Exemplar
+Biblioteca "1" --> "0..*" Emprestimo
+Biblioteca "1" --> "0..*" Reserva
+Biblioteca "1" --> "0..*" Multa
+@enduml

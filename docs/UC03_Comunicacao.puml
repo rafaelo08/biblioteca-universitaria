@@ -1,0 +1,17 @@
+@startuml
+' Rafaelo De Mello Rondon | PB | TP2
+skinparam monochrome true
+object "ui : Main" as P0
+object "b : Biblioteca" as P1
+object "h : Emprestimo" as P2
+object "e : Exemplar" as P3
+object "multa : Multa" as P4
+P0 -> P1 : 1. devolver(op, codigo, dia, estado)
+P1 -> P1 : 2. administrador(op)
+P1 -> P1 : 3. aberto(e)
+P1 -> P2 : 4. [cópia correspondente] ativo()
+P1 -> P2 : 5. devolver(dia)
+P1 -> P3 : 6. alterarCondicao(op, estado)
+P1 -> P4 : 7. [atraso > 0] «create» Multa(h, atraso, diaria)
+
+@enduml
